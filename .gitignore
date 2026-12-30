@@ -1,0 +1,23 @@
+# Credenciais: nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service_account*.json
+
+# Dados internos e saídas dos modelos
+Beeps_2024.csv
+**/model_results/
+*.xlsx
+*.parquet
+*.ipynb
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log

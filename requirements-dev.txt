@@ -1,0 +1,4 @@
+# Só para os testes (modelo_novo/tests). Não vai para a imagem do Cloud Run.
+-r requirements.txt
+pytest==9.2.0
+duckdb==2.0.1

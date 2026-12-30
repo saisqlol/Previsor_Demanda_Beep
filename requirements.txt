@@ -1,0 +1,48 @@
+# =============================================================================
+# requirements.txt - Modelo de Previsão de Calendário Carregado
+# =============================================================================
+# Gerado a partir da análise de todos os modelos:
+#   - Core (executar_modelos.py, main.py)
+#   - SARIMAX
+#   - PROPHET
+#   - Decomposicao
+#   - Modelo_Combinatorio
+#   - POR_AREA
+# =============================================================================
+# Uso: pip install -r requirements.txt
+#
+# VERSÕES FIXADAS: sem os pins, um rebuild atualiza statsmodels, prophet e numpy sozinho
+# e muda o ambiente dos modelos junto com o deploy de código.
+# Para atualizar uma lib, suba um pin por vez e valide o pipeline.
+# =============================================================================
+#─── Fastapi e uvicorn para ambiente cloudrun ────────────────────────────────
+fastapi==0.136.3
+uvicorn[standard]==0.48.0
+
+# ─── Manipulação de Dados ───────────────────────────────────────────────────
+
+pandas==3.0.3
+numpy==2.4.6
+
+# ─── Modelagem Estatística / Séries Temporais ───────────────────────────────
+statsmodels==0.14.6          # SARIMAX, testes ADF/KPSS, ACF/PACF, STL, Holt-Winters
+scipy==1.17.1                # Testes estatísticos (Shapiro, Jarque-Bera, etc.)
+scikit-learn==1.8.0          # Métricas (MAE, RMSE, R², MAPE)
+# ─── Prophet (Meta) ─────────────────────────────────────────────────────────
+prophet==1.3.0               # Modelo Prophet (depende de cmdstanpy)
+# ─── Banco de Dados (PostgreSQL) ────────────────────────────────────────────
+sqlalchemy==2.0.50
+psycopg2-binary==2.9.12      # Driver PostgreSQL
+# ─── Apache Airflow (conexão com banco via hooks) ───────────────────────────
+apache-airflow==3.2.2        # BaseHook.get_connection()
+# Substituto caso não use Airflow (opcional):
+# python-dotenv>=1.0.0       # load_dotenv / find_dotenv
+# ─── Utilitários ────────────────────────────────────────────────────────────
+python-dotenv==1.2.2         # Carregar variáveis de ambiente (.env)
+joblib==1.5.3                # Serialização (importado nos scripts, uso futuro)
+# ─── Visualização ───────────────────────────────────────────────────────────
+matplotlib==3.10.9
+seaborn==0.13.2              # Usado apenas no Decomposicao (auxiliares.py)
+# ─── Notebooks (exploração) ────────────────────────────────────────────────
+# jupyter>=1.0.0
+# ipykernel>=6.0.0
